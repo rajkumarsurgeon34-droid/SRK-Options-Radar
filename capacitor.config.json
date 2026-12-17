@@ -1,0 +1,10 @@
+{
+  "appId": "com.shazverse.srkoptionsradar",
+  "appName": "SRK Options Radar",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "CapacitorCookies": { "enabled": true },
+    "LocalNotifications": { "iconColor": "#F5B301" }
+  }
+}

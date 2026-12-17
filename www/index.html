@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>SRK Options Radar</title>
+<meta name="claude:search" content="An options strategy advisor for the Indian NSE market. It reads the option chain, labels the market view as bullish, bearish, neutral or volatile, and ranks 12 option strategies with strikes, payoff charts and Greeks. Includes an OI chart, F&amp;O screener, paper-trade tracker and PDF export, in a dark trading-app style.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.png" alt=""><div><b>SRK Options Radar</b><small>NSE options strategy advisor</small></div></div>
+  <div class="top-right"><span id="srcBadge" class="badge">…</span><button id="refreshBtn" class="icon-btn" title="Refresh">⟳</button></div>
+</header>
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <!-- RADAR -->
+  <section id="tab-radar" class="tab active">
+    <div class="card controls">
+      <div class="row">
+        <label>Symbol<select id="symSel"></select></label>
+        <label>Expiry<select id="expSel"></select></label>
+      </div>
+      <div class="row">
+        <label>Other F&amp;O stock<input id="symInput" placeholder="e.g. TATAPOWER" autocapitalize="characters"></label>
+        <label class="sm">Lots<input id="lotsInput" type="number" min="1" value="1"></label>
+        <label class="sm">Lot size<input id="lotSizeInput" type="number" min="1"></label>
+      </div>
+      <div class="muted small" id="updated"></div>
+    </div>
+
+    <div class="card" id="viewCard"><div class="loading">Loading market view…</div></div>
+    <h2 class="sec">Strategies for today</h2>
+    <div id="stratList"></div>
+  </section>
+
+  <!-- CHAIN -->
+  <section id="tab-chain" class="tab">
+    <div class="card"><h3>Open interest by strike</h3><div class="legend"><span class="lg ce"></span>Call OI <span class="lg pe"></span>Put OI <span class="lg spot"></span>Spot</div>
+      <canvas id="oiChart" height="520"></canvas></div>
+    <div class="card"><h3>Option chain with buildup</h3><div class="tbl-wrap"><table id="chainTbl" class="chain"></table></div></div>
+  </section>
+
+  <!-- SCREENER -->
+  <section id="tab-screener" class="tab">
+    <div class="card"><h3>F&amp;O screener</h3>
+      <p class="muted">Scans 20 symbols on their nearest expiry and ranks setups by confidence.</p>
+      <button id="scanBtn" class="btn primary">Scan 20 symbols</button>
+      <div id="scanProg" class="muted small"></div></div>
+    <div id="scanResults"></div>
+  </section>
+
+  <!-- POSITIONS -->
+  <section id="tab-positions" class="tab">
+    <div class="card"><div class="row between"><h3>Paper trades</h3><button id="posRefresh" class="btn">Update P&amp;L</button></div>
+      <div id="posSummary" class="muted"></div></div>
+    <div id="posList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="tab">
+    <div class="card"><h3>Data</h3>
+      <label class="line">Data mode<select id="modeSel"><option value="auto">Live NSE (demo if unreachable)</option><option value="demo">Demo data only</option></select></label>
+      <label class="line">Auto-refresh<select id="autoSel"><option value="0">Off</option><option value="60">Every 1 min</option><option value="180">Every 3 min</option><option value="300">Every 5 min</option></select></label>
+      <p class="muted small" id="transportInfo"></p>
+    </div>
+    <div class="card"><h3>Alerts</h3>
+      <label class="line">Notify when the market view changes or event risk appears<input id="alertsChk" type="checkbox"></label>
+      <p class="muted small">Alerts fire while the app is open with auto-refresh on.</p>
+    </div>
+    <div class="card"><h3>Lot sizes</h3><p class="muted small">Index lot sizes are preset; NSE revises them from time to time, so check with your broker and edit here if they change. For stocks, enter the lot size once and the app remembers it.</p>
+      <div id="lotList"></div></div>
+    <div class="card"><h3>About</h3>
+      <p><b>SRK Options Radar</b> v1.0 by Dr. M. Rajkumar. Inspired by 85599/options-strategy-radar; written from scratch.</p>
+      <p class="muted small">Educational tool, not investment advice. Options carry substantial risk; strikes and ratings come from simple rules and live data that can be delayed or wrong. Paper-trade first.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-tab="radar" class="active"><span>◎</span>Radar</button>
+  <button data-tab="chain"><span>▤</span>Chain</button>
+  <button data-tab="screener"><span>⌕</span>Screener</button>
+  <button data-tab="positions"><span>₹</span>Positions</button>
+  <button data-tab="settings"><span>⚙</span>Settings</button>
+</nav>
+<div id="toast" class="toast hidden"></div>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/bs.js"></script>
+<script src="js/data.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
